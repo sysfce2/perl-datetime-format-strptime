@@ -3,14 +3,14 @@ package DateTime::Format::Strptime;
 use strict;
 use warnings;
 
-our $VERSION = '1.80';
+our $VERSION = '1.81';
 
 use Carp qw( carp croak );
 use DateTime 1.00;
 use DateTime::Locale 1.30;
 use DateTime::Format::Strptime::Types;
 use DateTime::TimeZone 2.09;
-use Exporter ();
+use Exporter                   ();
 use Params::ValidationCompiler qw( validation_for );
 use Try::Tiny;
 
@@ -1105,7 +1105,8 @@ Given a string in the pattern specified in the constructor, this method will
 return a new C<DateTime> object.
 
 If given a string that doesn't match the pattern, the formatter will croak or
-return undef, depending on the setting of C<on_error> in the constructor.
+return an empty list or C<undef>, depending on the setting of C<on_error> in
+the constructor.
 
 =head2 $strptime->format_datetime($datetime)
 
